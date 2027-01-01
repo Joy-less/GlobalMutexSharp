@@ -6,7 +6,7 @@ using Lock = object;
 namespace GlobalMutexSharp;
 
 /// <summary>
-/// A re-entrant named mutex that can lock across processes.
+/// A re-entrant named system mutex that locks across processes.
 /// </summary>
 public sealed class GlobalMutex : IDisposable {
     private readonly Mutex Mutex;
@@ -25,6 +25,9 @@ public sealed class GlobalMutex : IDisposable {
     /// <summary>
     /// Constructs a global mutex with the given name.
     /// </summary>
+    /// <remarks>
+    /// <b>Note:</b> The mutex name will be formatted as <c>Global\</c> followed by the URI-escaped representation of <paramref name="Name"/>.
+    /// </remarks>
     /// <param name="Name">
     /// The mutex name, which will be automatically escaped and formatted.
     /// </param>
