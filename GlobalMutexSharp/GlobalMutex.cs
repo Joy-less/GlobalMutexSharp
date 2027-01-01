@@ -16,11 +16,11 @@ public sealed class GlobalMutex : IDisposable {
     /// <summary>
     /// The current entrancy depth.
     /// </summary>
-    public int CurrentDepth => Depth;
+    public int CurrentDepth => Depth; // Reading an `int` is guaranteed to be atomic in C#
     /// <summary>
     /// Whether the mutex is currently acquired.
     /// </summary>
-    public bool IsAcquired => Depth > 0;
+    public bool IsAcquired => Depth > 0; // Reading an `int` is guaranteed to be atomic in C#
 
     /// <summary>
     /// Constructs a global mutex with the given name.
