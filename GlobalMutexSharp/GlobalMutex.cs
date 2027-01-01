@@ -71,7 +71,7 @@ public sealed class GlobalMutex : IDisposable {
     /// <see langword="true"/> if the mutex was acquired, <see langword="false"/> otherwise.
     /// </returns>
     /// <param name="Timeout">
-    /// The maximum amount of time to block before throwing a <see cref="TimeoutException"/>.
+    /// The maximum amount of time to block before returning <see langword="false"/>.
     /// </param>
     /// <param name="Exiter">
     /// A <see cref="DisposeExiter"/> that will exit the mutex when disposed.
