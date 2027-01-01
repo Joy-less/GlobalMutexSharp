@@ -25,7 +25,9 @@ public sealed class GlobalMutex : IDisposable {
     /// <summary>
     /// Constructs a global mutex with the given name.
     /// </summary>
-    /// <param name="Name">The mutex name, which will be automatically escaped and formatted.</param>
+    /// <param name="Name">
+    /// The mutex name, which will be automatically escaped and formatted.
+    /// </param>
     public GlobalMutex(string Name) {
         Mutex = new Mutex(initiallyOwned: false, $"Global\\{Uri.EscapeDataString(Name)}");
     }
@@ -45,6 +47,9 @@ public sealed class GlobalMutex : IDisposable {
     /// <returns>
     /// A <see cref="DisposeExiter"/> that will exit the mutex when disposed.
     /// </returns>
+    /// <param name="Timeout">
+    /// The maximum amount of time to block before throwing a <see cref="TimeoutException"/>.
+    /// </param>
     /// <exception cref="TimeoutException"/>
     public DisposeExiter Acquire(TimeSpan Timeout) {
         if (!TryAcquire(Timeout, out DisposeExiter Exiter)) {
@@ -62,7 +67,12 @@ public sealed class GlobalMutex : IDisposable {
     /// <returns>
     /// <see langword="true"/> if the mutex was acquired, <see langword="false"/> otherwise.
     /// </returns>
-    /// <param name="Exiter">A <see cref="DisposeExiter"/> that will exit the mutex when disposed.</param>
+    /// <param name="Timeout">
+    /// The maximum amount of time to block before throwing a <see cref="TimeoutException"/>.
+    /// </param>
+    /// <param name="Exiter">
+    /// A <see cref="DisposeExiter"/> that will exit the mutex when disposed.
+    /// </param>
     public bool TryAcquire(TimeSpan Timeout, out DisposeExiter Exiter) {
         if (TryEnter(Timeout)) {
             Exiter = new DisposeExiter(this);
@@ -114,15 +124,21 @@ public sealed class GlobalMutex : IDisposable {
     }
 
     /// <summary>
-    /// An object that exits a global mutex when disposed.
+    /// A struct that exits a global mutex when disposed.
     /// </summary>
     public readonly struct DisposeExiter : IDisposable {
         /// <summary>
         /// The global mutex to exit when disposed.
         /// </summary>
-        public GlobalMutex Mutex { get; }
+        public GlobalMutex? Mutex { get; }
 
-        internal DisposeExiter(GlobalMutex Mutex) {
+        /// <summary>
+        /// Constructs a <see cref="DisposeExiter"/> for the given <see cref="GlobalMutex"/>.
+        /// </summary>
+        /// <param name="Mutex">
+        /// The global mutex to exit when this struct is disposed.
+        /// </param>
+        public DisposeExiter(GlobalMutex? Mutex) {
             this.Mutex = Mutex;
         }
 
@@ -130,7 +146,7 @@ public sealed class GlobalMutex : IDisposable {
         /// Exits the global mutex.
         /// </summary>
         public void Dispose() {
-            Mutex.TryExit();
+            Mutex?.TryExit();
         }
     }
 }

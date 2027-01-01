@@ -7,8 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <!-- IDE0290: Use primary constructor -->
-    <!-- CS1573: Parameter 'parameter' has no matching param tag in the XML comment for 'parameter' (but other parameters do) -->
-    <NoWarn>IDE0290; CS1573</NoWarn>
+    <NoWarn>IDE0290</NoWarn>
 
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
