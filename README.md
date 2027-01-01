@@ -4,7 +4,6 @@
 
 An easy-to-use, re-entrant named system mutex in C#, allowing you to lock across processes.
 
-
 ## Example
 
 ```cs
