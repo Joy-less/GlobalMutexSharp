@@ -1,4 +1,4 @@
-﻿// Compatibility
+// Compatibility
 #if !NET
 using Lock = object;
 #endif

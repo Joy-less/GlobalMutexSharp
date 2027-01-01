@@ -1,4 +1,4 @@
-﻿namespace GlobalMutexSharp.Tests;
+namespace GlobalMutexSharp.Tests;
 
 public class Tests {
     [Fact]
