@@ -29,7 +29,7 @@ public sealed class GlobalMutex : IDisposable {
     /// The mutex name, which will be automatically escaped and formatted.
     /// </param>
     public GlobalMutex(string Name) {
-        Mutex = new Mutex(initiallyOwned: false, $"Global\\{Uri.EscapeDataString(Name)}");
+        Mutex = new Mutex(initiallyOwned: false, "Global\\" + Uri.EscapeDataString(Name));
     }
 
     /// <summary>
