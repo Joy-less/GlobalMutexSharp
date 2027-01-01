@@ -6,23 +6,26 @@
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
     <!-- IDE0290: Use primary constructor -->
     <NoWarn>IDE0290</NoWarn>
+  </PropertyGroup>
 
-    <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">
+	<IsAotCompatible>true</IsAotCompatible>
+	<IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Authors>Joyless</Authors>
-    <Description>An easy-to-use cross-process lock in C#.</Description>
+    <Description>An easy-to-use, re-entrant named system mutex in C#, allowing you to lock across processes.</Description>
     <PackageProjectUrl>https://github.com/Joy-less/GlobalMutexSharp</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/Joy-less/GlobalMutexSharp</RepositoryUrl>
     <PackageTags>mutex; named mutex; lock; threading</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">
-	<IsAotCompatible>True</IsAotCompatible>
-	<IsTrimmable>True</IsTrimmable>
   </PropertyGroup>
 
   <ItemGroup>
